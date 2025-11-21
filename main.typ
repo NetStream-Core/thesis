@@ -1,7 +1,7 @@
 #set text(lang: "ru")
 
 #align(center)[
-  #image("assets/logo.png", width: 5cm)
+  #image("assets/common/logo.png", width: 5cm)
   #text(weight: "bold", size: 14pt)[
     МИНОБРНАУКИ РОССИИ
   ]
@@ -83,7 +83,7 @@
         ]]
       )
     ]],
-  
+
     [#align(left)[
       #text(size: 12pt)[
         Научный руководитель
@@ -99,7 +99,7 @@
         ]]
       )
     ]],
-  
+
     [#align(left)[
       #text(size: 12pt)[
         Студент
