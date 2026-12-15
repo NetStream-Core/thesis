@@ -1,15 +1,16 @@
-// Приближение к ГОСТ 7.32 (Times New Roman 14pt, полуторный интервал, поля
-// 30/15/20/20 мм) — сверить с точными методическими указаниями кафедры перед
-// нормоконтролем (T11).
-#set text(lang: "ru", font: "Times New Roman", size: 14pt)
-#set par(leading: 1em, justify: true)
-#set page(paper: "a4", margin: (left: 30mm, right: 15mm, top: 20mm, bottom: 20mm))
+#import "style.typ": *
+#show: thesis
+#set document(
+  title: "Разработка системы детектирования и классификации сетевых атак методами машинного обучения в реальном времени",
+  author: "Прытков Даниил Сергеевич",
+)
 
 // Титульный лист учитывается в общей нумерации страниц, но номер на нём не
 // печатается — стандартное требование ГОСТ 7.32.
 #set page(numbering: none)
 
 #align(center)[
+  #set par(first-line-indent: 0pt, leading: 3pt, spacing: 6pt, justify: false)
   #image("assets/common/logo.png", width: 5cm)
   #text(weight: "bold", size: 14pt)[
     МИНОБРНАУКИ РОССИИ
@@ -20,13 +21,13 @@
   ]
 
   #text(weight: "bold", size: 12pt)[
-    "Московский государственный технологический университет "СТАНКИН"
+    «Московский государственный технологический университет „СТАНКИН“»
   ]
 
   #block(width: 100%, [
     #align(center)[
       #text(weight: "bold", size: 12pt)[
-        (ФГБОУ ВО "МГТУ "СТАНКИН")
+        (ФГБОУ ВО «МГТУ „СТАНКИН“»)
       ]
     ]
     #line(length: 100%, stroke: 1pt + black)
@@ -123,7 +124,7 @@
         ]]
       )
     ]]
-  ),
+  )
 
   #align(bottom)[
     #text(weight: "bold")[Москва 2027 г.]
@@ -137,7 +138,14 @@
 #set page(numbering: "1")
 #counter(page).update(2)
 
-#outline(title: "Оглавление", indent: auto)
+#structural("Содержание", outlined: false)
+#block[
+  #set par(first-line-indent: 0pt, leading: 0pt, spacing: 0pt)
+  #outline(title: none, indent: auto)
+]
+
+#pagebreak()
+#include "chapters/abbreviations.typ"
 
 #pagebreak()
 
@@ -155,6 +163,5 @@
 
 #pagebreak()
 
-// TODO (T4/T11): style: "ieee" — временный, встроенный в typst стиль цитирования.
-// Заменить на ГОСТ Р 7.0.5-2008, когда будет выбран конкретный CSL-файл.
-#bibliography("references/bibliography.bib", title: "Список литературы", style: "ieee")
+#structural("Список использованных источников")
+#bibliography("references/bibliography.bib", title: none, style: "gost-r-705-2008-numeric")
